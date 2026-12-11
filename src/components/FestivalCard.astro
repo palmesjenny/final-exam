@@ -4,13 +4,22 @@ import type { Festival } from '../data/festivals';
 interface Props {
 	festival: Festival;
 	headingLevel?: 'h2' | 'h3';
+	showImage?: boolean;
 }
 
-const { festival, headingLevel = 'h3' } = Astro.props;
+const { festival, headingLevel = 'h3', showImage = false } = Astro.props;
 const Heading = headingLevel;
 ---
 
 <article class="festival-item">
+	{showImage && (
+		<img
+			class="festival-card-image"
+			src={festival.image.src}
+			alt={festival.image.alt}
+			loading="lazy"
+		/>
+	)}
 	<div class="festival-number">{festival.number}</div>
 	<div class="festival-main">
 		<p class="place-type">{festival.city}</p>

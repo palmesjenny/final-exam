@@ -2220,3 +2220,229 @@ body {
 		font-size: 6px;
 	}
 }
+
+.festival-page-photo {
+	width: min(1100px, 84%);
+	height: clamp(250px, 38vw, 350px);
+	margin-top: 24px;
+	border-radius: 9px;
+}
+
+.festival-page-photo::before {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	background: linear-gradient(90deg, rgb(15 39 57 / 70%), rgb(15 39 57 / 24%) 65%, transparent);
+	content: "";
+}
+
+.festival-page-photo img {
+	object-position: center 32%;
+}
+
+.festival-page-photo-copy {
+	position: absolute;
+	z-index: 2;
+	top: 50%;
+	left: clamp(20px, 5vw, 56px);
+	color: white;
+	transform: translateY(-50%);
+}
+
+.festival-page-photo-copy p {
+	margin: 0 0 12px;
+	font-size: 9px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.festival-page-photo-copy h2 {
+	margin: 0;
+	font-family: var(--serif);
+	font-size: clamp(36px, 6vw, 66px);
+	font-weight: 400;
+	letter-spacing: -0.055em;
+	line-height: 0.98;
+}
+
+.festival-page-photo-copy h2 em {
+	color: #b6e0d9;
+	font-weight: 400;
+}
+
+.festival-page-photo figcaption {
+	z-index: 2;
+	right: 14px;
+	bottom: 14px;
+}
+
+.festival-page-content.section-wrap {
+	width: min(1100px, 84%);
+	padding-top: 54px;
+	padding-bottom: 70px;
+}
+
+.festival-page-heading {
+	display: grid;
+	grid-template-columns: 1fr 0.8fr;
+	gap: 30px;
+	align-items: end;
+	margin-bottom: 26px;
+}
+
+.festival-page-heading .section-label {
+	margin: 0 0 13px;
+}
+
+.festival-page-heading h2 {
+	margin: 0;
+	color: var(--navy);
+	font-family: var(--serif);
+	font-size: clamp(34px, 5vw, 50px);
+	font-weight: 400;
+	letter-spacing: -0.055em;
+	line-height: 1.02;
+}
+
+.festival-page-heading h2 em {
+	color: var(--teal);
+	font-weight: 400;
+}
+
+.festival-page-heading > p {
+	max-width: 340px;
+	margin: 0 0 3px auto;
+	color: var(--muted);
+	font-size: 11px;
+	line-height: 1.8;
+}
+
+.festival-page-cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+	border: 0;
+}
+
+.festival-page-cards .festival-item {
+	display: flex;
+	min-height: 245px;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 17px;
+	padding: 23px;
+	border: 1px solid #e8e8e1;
+	border-radius: 7px;
+	background: radial-gradient(circle at 100% 0, rgb(233 131 112 / 10%), transparent 48%), #fffefa;
+	transition:
+		transform 220ms ease,
+		box-shadow 220ms ease;
+}
+
+.festival-page-cards .festival-item:nth-child(2) {
+	background: radial-gradient(circle at 100% 0, rgb(39 109 113 / 12%), transparent 48%), #f5f7f3;
+}
+
+.festival-page-cards .festival-card-image {
+	width: 100%;
+	height: 160px;
+	border-radius: 4px;
+	background: #d8e6e3;
+	object-fit: cover;
+	object-position: center 35%;
+}
+
+.festival-page-cards .festival-item:hover {
+	box-shadow: 0 12px 30px rgb(23 54 75 / 9%);
+	transform: translateY(-4px);
+}
+
+.festival-page-cards .festival-number {
+	align-self: auto;
+	padding: 0;
+	color: var(--coral);
+	font-size: 30px;
+}
+
+.festival-page-cards .festival-item:nth-child(2) .festival-number {
+	color: var(--teal);
+}
+
+.festival-page-cards .festival-main .place-type {
+	margin-bottom: 7px;
+	color: var(--muted);
+}
+
+.festival-page-cards .festival-main h2 {
+	font-size: clamp(29px, 3.8vw, 40px);
+}
+
+.festival-page-cards .festival-main > p:last-child {
+	max-width: 360px;
+	margin-top: 9px;
+	font-size: 10px;
+	line-height: 1.75;
+}
+
+.festival-page-cards .festival-detail {
+	margin-top: auto;
+	padding-top: 13px;
+	border-top: 1px solid rgb(23 54 75 / 12%);
+	font-size: 12px;
+}
+
+@media (max-width: 640px) {
+	.festival-page-photo {
+		width: min(568px, calc(100% - 32px));
+		height: 220px;
+		margin-top: 18px;
+	}
+
+	.festival-page-photo-copy {
+		left: 20px;
+	}
+
+	.festival-page-photo-copy h2 {
+		font-size: clamp(34px, 10vw, 46px);
+	}
+
+	.festival-page-content.section-wrap {
+		width: min(568px, calc(100% - 32px));
+		padding-top: 38px;
+		padding-bottom: 45px;
+	}
+
+	.festival-page-heading {
+		grid-template-columns: 1fr;
+		gap: 12px;
+		margin-bottom: 20px;
+	}
+
+	.festival-page-heading h2 {
+		font-size: clamp(34px, 9vw, 42px);
+	}
+
+	.festival-page-heading > p {
+		margin: 0;
+		font-size: 10px;
+	}
+
+	.festival-page-cards {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	.festival-page-cards .festival-item {
+		min-height: 210px;
+		gap: 12px;
+		padding: 18px;
+	}
+
+	.festival-page-cards .festival-card-image {
+		height: 180px;
+	}
+
+	.festival-page-cards .festival-number {
+		font-size: 24px;
+	}
+}

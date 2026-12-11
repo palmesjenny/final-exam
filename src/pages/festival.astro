@@ -29,16 +29,28 @@ const [featurePhoto] = festivalFeaturePhotos;
 				alt={featurePhoto.alt}
 				loading="lazy"
 			/>
+			<div class="festival-page-photo-copy" aria-hidden="true">
+				<p>Culture, color &amp; community</p>
+				<h2>A city in<br /><em>celebration.</em></h2>
+			</div>
 			<figcaption>{featurePhoto.caption}</figcaption>
 		</figure>
 
-		<Section className="festivals section-wrap" ariaLabel="Local festivals">
-			<div class="festival-panel">
-				<div class="festival-list">
-					{festivals.map((festival) => (
-						<FestivalCard festival={festival} headingLevel="h2" />
-					))}
+		<Section className="festival-page-content section-wrap" ariaLabel="Local festivals">
+			<div class="festival-page-heading">
+				<div>
+					<p class="section-label"><span>01</span> Celebrations across the province</p>
+					<h2>Two cities.<br /><em>Two celebrations.</em></h2>
 				</div>
+				<p>
+					Meet Sagay and Sipalay through the gatherings, colors, and local stories that bring
+					their communities together.
+				</p>
+			</div>
+			<div class="festival-list festival-page-cards">
+				{festivals.map((festival) => (
+					<FestivalCard festival={festival} headingLevel="h2" showImage={true} />
+				))}
 			</div>
 			<p class="festival-footnote">
 				Festival dates and activities can change from year to year. Check with the local tourism
