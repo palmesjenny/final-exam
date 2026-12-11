@@ -1,11 +1,240 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="The Negros Edit — Find your island pace"
+	description="A thoughtful guide to the landmarks, island escapes, and local festivals of Negros Occidental, Philippines."
+>
+	<div class="site-shell">
+		<div class="announcement">
+			<span class="announcement-dot"></span>
+			A field guide to Negros Occidental, Philippines
+			<span class="announcement-sun" aria-hidden="true">✳</span>
+		</div>
+		<header class="site-header">
+			<a class="wordmark" href="#home" aria-label="The Negros Edit home">
+				<span class="wordmark-icon" aria-hidden="true">n.</span>
+				<span>the negros <span class="wordmark-light">edit</span></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<a href="#home">Home</a>
+				<a href="#landmarks">Landmark</a>
+				<a href="#festivals">Festival</a>
+				<a href="#visit">Visit</a>
+			</nav>
+		</header>
+
+		<main id="home">
+			<section class="hero" aria-labelledby="hero-title">
+			<img
+				class="hero-image"
+				src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=85"
+				alt="Sunlit waves rolling onto a tropical shore"
+				fetchpriority="high"
+			/>
+			<div class="hero-shade"></div>
+			<div class="hero-content">
+				<p class="eyebrow"><span></span> An island state of mind</p>
+				<h1 id="hero-title">A little more<br />wonder, <em>a little less</em><br />in a hurry.</h1>
+				<p class="hero-copy">
+					Find your way through the quieter corners of Negros Occidental—from turquoise shallows
+					to celebrations that bring the whole town together.
+				</p>
+				<a class="hero-link" href="#landmarks">Meet the places <span aria-hidden="true">↓</span></a>
+			</div>
+			<div class="hero-caption">
+				<span>Western Visayas, Philippines</span>
+				<span>Coast, culture &amp; slow days</span>
+			</div>
+			<div class="hero-side-note" aria-hidden="true">SLOW DOWN · LOOK AROUND · STAY AWHILE</div>
+			</section>
+
+		<section class="intro section-wrap" aria-label="Introduction">
+			<p class="section-label"><span>01</span> A place to find your pace</p>
+			<div class="intro-copy">
+				<h2>Some places ask you<br />to <em>stay a little longer.</em></h2>
+				<p>
+					Here, a reef becomes your afternoon, a mangrove path invites you to listen, and a
+					festival turns a street into one big shared story. Start anywhere.
+				</p>
+			</div>
+			<div class="intro-stamp" aria-label="Made for slow days">
+				<span>✳</span>
+				<p>MADE FOR<br />SLOW DAYS</p>
+			</div>
+		</section>
+
+		<section class="landmarks section-wrap" id="landmarks" aria-labelledby="landmarks-title">
+			<div class="section-heading">
+				<div>
+					<p class="section-label"><span>02</span> A few good places</p>
+					<h2 id="landmarks-title">The kind of places<br /><em>you remember.</em></h2>
+				</div>
+				<p class="heading-note">Three little reasons<br />to take the long way.</p>
+			</div>
+
+			<div class="place-grid">
+				<article class="place-card place-card-featured">
+					<a class="place-image-link" href="#visit" aria-label="Plan a trip to Carbin Reef">
+						<img
+							src="/carbin-reef.png"
+							alt="Aerial view of Carbin Reef's white sandbar and turquoise water"
+							loading="lazy"
+						/>
+						<span class="image-index">01 / SAGAY</span>
+						<span class="image-arrow" aria-hidden="true">↗</span>
+					</a>
+					<div class="place-info">
+						<div><p class="place-type">The blue</p><h3>Carbin Reef</h3></div>
+						<span class="place-number">01</span>
+					</div>
+					<p class="place-description">
+						A pale sandbar meets the bright shallows of Sagay Marine Reserve. Come for the
+						snorkeling, stay for the feeling of nowhere else to be.
+					</p>
+				</article>
+
+				<article class="place-card place-card-offset">
+					<a class="place-image-link" href="#visit" aria-label="Plan a visit to Suyac Island">
+						<img
+							src="/suyac-island.png"
+							alt="Mangrove eco-park huts and boardwalks beside green water"
+							loading="lazy"
+						/>
+						<span class="image-index">02 / SAGAY</span>
+						<span class="image-arrow" aria-hidden="true">↗</span>
+					</a>
+					<div class="place-info">
+						<div><p class="place-type">The green</p><h3>Suyac Island</h3></div>
+						<span class="place-number">02</span>
+					</div>
+					<p class="place-description">
+						Follow the mangrove paths at Suyac Island Mangrove Eco-Park, where the best
+						plan is a slow walk and a little time to notice.
+					</p>
+				</article>
+
+				<article class="place-card place-card-third">
+					<a class="place-image-link" href="#visit" aria-label="Discover Museo Sang Bata sa Negros">
+						<img
+							src="/museo-sang-bata.png"
+							alt="The Museo Sang Bata sa Negros building and garden"
+							loading="lazy"
+						/>
+						<span class="image-index">03 / SILAY</span>
+						<span class="image-arrow" aria-hidden="true">↗</span>
+					</a>
+					<div class="place-info">
+						<div><p class="place-type">The curious</p><h3>Museo Sang Bata</h3></div>
+						<span class="place-number">03</span>
+					</div>
+					<p class="place-description">
+						A welcoming museum made with young minds in mind. Discover Museo Sang Bata sa
+						Negros and make room for a different kind of island afternoon.
+					</p>
+				</article>
+			</div>
+			<p class="photo-note">A little visual daydream. Check local operators for current access and conditions.</p>
+		</section>
+
+		<section class="quote-band" aria-label="A note about island time">
+			<div class="quote-sun" aria-hidden="true">✳</div>
+			<p>Take the scenic route.<br /><em>It’s usually the point.</em></p>
+			<span>— A NOTE FROM THE ISLAND</span>
+		</section>
+
+		<section class="festivals section-wrap" id="festivals" aria-labelledby="festivals-title">
+			<div class="festival-panel">
+				<div class="festival-cover">
+					<img
+						src="/sinigayan-festival.png"
+						alt=""
+						loading="lazy"
+					/>
+					<div class="festival-cover-copy">
+						<p class="festival-kicker">Festivals <span></span></p>
+						<h2 id="festivals-title">Festivals &amp;<br />Cultural Events</h2>
+						<p>Experience the vibrant culture<br />of Sagay City!</p>
+					</div>
+					<svg class="festival-wave" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true">
+						<path class="wave-coral" d="M0 10 C155 0 265 31 405 25 C515 21 573 1 640 2 L640 34 L0 34Z" />
+						<path class="wave-teal" d="M0 7 C150 0 270 27 405 22 C520 18 585 0 640 0 L640 29 L0 29Z" />
+						<path class="wave-paper" d="M0 14 C150 4 265 31 410 25 C528 20 583 2 640 2 L640 34 L0 34Z" />
+					</svg>
+				</div>
+				<div class="festival-list">
+					<article class="festival-item">
+						<div class="festival-number">01</div>
+						<img
+							class="festival-thumb"
+							src="/sinigayan-festival.png"
+							alt="Performers in colorful costumes at Sinigayan Festival"
+							loading="lazy"
+						/>
+						<div class="festival-main">
+							<p class="place-type">Sagay City</p>
+							<h3>Sinigayan <em>Festival</em></h3>
+							<p>A lively celebration of Sagay’s community, culture, and sense of place.</p>
+						</div>
+						<a class="festival-detail" href="#visit" aria-label="More details about Sinigayan Festival">
+							<span class="festival-mark" aria-hidden="true">›</span>
+							<span>More Details</span>
+						</a>
+					</article>
+					<article class="festival-item">
+						<div class="festival-number">02</div>
+						<img
+							class="festival-thumb"
+							src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+							alt="Festival crowd celebrating together outdoors"
+							loading="lazy"
+						/>
+						<div class="festival-main">
+							<p class="place-type">Sipalay City</p>
+							<h3>Margaha <em>Festival</em></h3>
+							<p>A colorful celebration of Sipalay’s coastal culture and community.</p>
+						</div>
+						<a class="festival-detail" href="#visit" aria-label="More details about Margaha Festival">
+							<span class="festival-mark" aria-hidden="true">›</span>
+							<span>More Details</span>
+						</a>
+					</article>
+				</div>
+			</div>
+			<p class="festival-footnote">
+				Festival dates and activities can change from year to year. Check with the local tourism
+				office before making plans.
+			</p>
+		</section>
+
+		<section class="visit-banner" id="visit" aria-labelledby="visit-title">
+			<img
+				src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=2000&q=80"
+				alt="Tropical palms and sun filtering through a green forest"
+				loading="lazy"
+			/>
+			<div class="visit-shade"></div>
+			<div class="visit-content">
+				<p class="eyebrow"><span></span> Before you set off</p>
+				<h2 id="visit-title">Leave a little<br /><em>room for wonder.</em></h2>
+				<p>
+					Take it slow, tread lightly, and check ahead with local guides for transport, access,
+					and festival dates.
+				</p>
+				<a href="https://philippines.travel/" target="_blank" rel="noreferrer">
+					Find your way to the Philippines <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+			<span class="visit-caption">YOUR NEXT GOOD DAY IS OUT THERE</span>
+		</section>
+		</main>
+
+		<footer class="site-footer">
+			<a class="wordmark footer-wordmark" href="#home">SAGAY</a>
+			<p>A small guide to the places and celebrations of Negros Occidental.</p>
+			<a class="back-top" href="#home">Back to the beginning ↑</a>
+			<span class="footer-credit">MADE WITH A LITTLE ISLAND DAYDREAM</span>
+		</footer>
+	</div>
 </Layout>
