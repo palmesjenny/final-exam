@@ -1,3 +1,81 @@
 ---
-return Astro.redirect('/#visit');
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { visitorInformation } from '../data/visitor-information';
 ---
+
+<BaseLayout
+	title="Plan Your Visit — The Negros Edit"
+	description="A thoughtful guide to travel, local visitor information, and planning a visit to Negros Occidental."
+	currentPage="visit"
+>
+	<main>
+		<PageHeader
+			id="visit-page-title"
+			number="04"
+			label="A little planning goes a long way"
+			title="Make room for"
+			accent="island time."
+			description="From a day by the reef to a slow walk through the mangroves, plan ahead and let the quieter moments find you."
+		/>
+
+		<Section className="visit-banner visit-page-banner" ariaLabel="Travel inspiration">
+			<img
+				src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=2000&q=80"
+				alt="Sunlight filtering through a tropical forest"
+				fetchpriority="high"
+			/>
+			<div class="visit-shade"></div>
+			<div class="visit-content">
+				<p class="eyebrow"><span></span> Before you set off</p>
+				<h2>Leave a little<br /><em>room for wonder.</em></h2>
+				<p>
+					Check local guidance for transport, access, weather, and festival dates before you
+					travel.
+				</p>
+				<a href="https://philippines.travel/" target="_blank" rel="noopener noreferrer">
+					Explore the Philippines <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+			<span class="visit-caption">YOUR NEXT GOOD DAY IS OUT THERE</span>
+		</Section>
+
+		<Section
+			className="visit-tips section-wrap"
+			ariaLabelledBy="visit-tips-title"
+		>
+			<div class="section-heading">
+				<div>
+					<p class="section-label"><span>01</span> Visitor guide &amp; tourism desk</p>
+					<h2 id="visit-tips-title">A little planning.<br /><em>A better visit.</em></h2>
+				</div>
+			</div>
+			<div class="visit-tip-grid">
+				{visitorInformation.map((item) => (
+					<article class="visit-tip">
+						<span class="visit-tip-number">{item.number}</span>
+						<h3>{item.title}</h3>
+						<p>{item.description}</p>
+					</article>
+				))}
+			</div>
+			<p class="visit-tip-note">
+				For current weather information, visit
+				<a href="https://bagong.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">
+					PAGASA <span aria-hidden="true">↗</span>
+				</a>. Confirm transport, access, and opening hours with local providers.
+			</p>
+		</Section>
+
+		<Section className="visit-contact section-wrap" ariaLabelledBy="visit-contact-title">
+			<div class="visit-contact-heading">
+				<p class="section-label"><span>02</span> Tourism inquiry &amp; visitor feedback</p>
+				<h2 id="visit-contact-title">Have a question?<br /><em>We’re listening.</em></h2>
+				<p>Use this form preview to see what an inquiry or feedback form could look like.</p>
+			</div>
+			<ContactForm />
+		</Section>
+	</main>
+</BaseLayout>

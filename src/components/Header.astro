@@ -1,0 +1,27 @@
+---
+type PageName = 'home' | 'landmarks' | 'festival' | 'visit';
+
+interface Props {
+	currentPage?: PageName;
+}
+
+const { currentPage } = Astro.props;
+---
+
+<div class="announcement">
+	<span class="announcement-dot"></span>
+	A field guide to Negros Occidental, Philippines
+	<span class="announcement-sun" aria-hidden="true">✳</span>
+</div>
+<header class="site-header">
+	<a class="wordmark" href="/" aria-label="The Negros Edit home">
+		<span class="wordmark-icon" aria-hidden="true">n.</span>
+		<span>the negros <span class="wordmark-light">edit</span></span>
+	</a>
+	<nav aria-label="Main navigation">
+		<a href="/" aria-current={currentPage === 'home' ? 'page' : undefined}>Home</a>
+		<a href="/landmarks/" aria-current={currentPage === 'landmarks' ? 'page' : undefined}>Landmark</a>
+		<a href="/festival/" aria-current={currentPage === 'festival' ? 'page' : undefined}>Festival</a>
+		<a href="/visit/" aria-current={currentPage === 'visit' ? 'page' : undefined}>Visit</a>
+	</nav>
+</header>

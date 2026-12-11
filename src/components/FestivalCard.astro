@@ -1,0 +1,24 @@
+---
+import type { Festival } from '../data/festivals';
+
+interface Props {
+	festival: Festival;
+	headingLevel?: 'h2' | 'h3';
+}
+
+const { festival, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="festival-item">
+	<div class="festival-number">{festival.number}</div>
+	<div class="festival-main">
+		<p class="place-type">{festival.city}</p>
+		<Heading>{festival.name}{' '}<em>{festival.highlight}</em></Heading>
+		<p>{festival.description}</p>
+	</div>
+	<div class="festival-detail">
+		<span class="festival-mark" aria-hidden="true">✳</span>
+		<span>{festival.detail}</span>
+	</div>
+</article>

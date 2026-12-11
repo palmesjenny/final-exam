@@ -1,0 +1,18 @@
+---
+interface Props {
+	id: string;
+	number: string;
+	label: string;
+	title: string;
+	accent: string;
+	description: string;
+}
+
+const { id, number, label, title, accent, description } = Astro.props;
+---
+
+<section class="page-header section-wrap" aria-labelledby={id}>
+	<p class="section-label"><span>{number}</span> {label}</p>
+	<h1 id={id}>{title} <em>{accent}</em></h1>
+	<p>{description}</p>
+</section>

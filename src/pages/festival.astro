@@ -1,3 +1,49 @@
 ---
-return Astro.redirect('/#festivals');
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { festivalFeaturePhotos, festivals } from '../data/festivals';
+
+const [featurePhoto] = festivalFeaturePhotos;
 ---
+
+<BaseLayout
+	title="Festivals — The Negros Edit"
+	description="Discover Sinigayan Festival in Sagay and Margaha Festival in Sipalay, Negros Occidental."
+	currentPage="festival"
+>
+	<main>
+		<PageHeader
+			id="festival-page-title"
+			number="03"
+			label="Negros Occidental"
+			title="Festivals &"
+			accent="cultural events."
+			description="Meet the cities through the celebrations, colors, and people that bring them together."
+		/>
+
+		<figure class="festival-page-photo section-wrap">
+			<img
+				src={featurePhoto.src}
+				alt={featurePhoto.alt}
+				loading="lazy"
+			/>
+			<figcaption>{featurePhoto.caption}</figcaption>
+		</figure>
+
+		<Section className="festivals section-wrap" ariaLabel="Local festivals">
+			<div class="festival-panel">
+				<div class="festival-list">
+					{festivals.map((festival) => (
+						<FestivalCard festival={festival} headingLevel="h2" />
+					))}
+				</div>
+			</div>
+			<p class="festival-footnote">
+				Festival dates and activities can change from year to year. Check with the local tourism
+				office before making plans.
+			</p>
+		</Section>
+	</main>
+</BaseLayout>

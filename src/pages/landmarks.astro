@@ -1,3 +1,29 @@
 ---
-return Astro.redirect('/#landmarks');
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { landmarks } from '../data/landmarks';
 ---
+
+<BaseLayout
+	title="Landmarks — The Negros Edit"
+	description="Explore Carbin Reef, Suyac Island Mangrove Eco-Park, and Museo Sang Bata sa Negros."
+	currentPage="landmarks"
+>
+	<main>
+		<PageHeader
+			id="landmarks-page-title"
+			number="02"
+			label="Negros Occidental"
+			title="Places worth"
+			accent="taking it slow."
+			description="From turquoise shallows to quiet mangrove paths, discover the places that make this island special."
+		/>
+		<Section className="landmarks-page section-wrap" ariaLabel="Landmarks of Negros Occidental">
+			<div class="landmarks-page-grid">
+				{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+			</div>
+		</Section>
+	</main>
+</BaseLayout>
